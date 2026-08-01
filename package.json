@@ -1,0 +1,24 @@
+{
+  "name": "ridemitra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RideMitra mobility comparison monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @ridemitra/contracts && npm run build --workspace @ridemitra/api",
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm run build --workspace @ridemitra/contracts && npm run start:dev --workspace @ridemitra/api",
+    "dev:mobile": "npm run build --workspace @ridemitra/contracts && npm run start --workspace @ridemitra/mobile",
+    "test": "npm run test --workspace @ridemitra/api",
+    "typecheck": "npm run build --workspace @ridemitra/contracts && npm run typecheck --workspace @ridemitra/api && npm run typecheck --workspace @ridemitra/mobile",
+    "db:generate": "npm run db:generate --workspace @ridemitra/api",
+    "db:migrate": "npm run db:migrate --workspace @ridemitra/api",
+    "db:seed": "npm run db:seed --workspace @ridemitra/api"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

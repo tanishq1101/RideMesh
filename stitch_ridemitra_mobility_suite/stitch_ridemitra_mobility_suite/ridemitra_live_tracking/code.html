@@ -1,0 +1,247 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RideMitra - Active Ride</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#0a0012",
+                        "surface-container-high": "#18181b",
+                        "on-surface": "#fafafa",
+                        "on-secondary-container": "#a1a1aa",
+                        "on-primary-fixed": "#2e1065",
+                        "surface-dim": "#0c0c0f",
+                        "primary-fixed-dim": "#c4b5fd",
+                        "tertiary-fixed": "#bbf7d0",
+                        "background": "#09090b",
+                        "outline": "#52525b",
+                        "primary-fixed": "#ede9fe",
+                        "surface-variant": "#18181b",
+                        "surface-container-low": "#0f0f12",
+                        "inverse-on-surface": "#09090b",
+                        "error-container": "#3b1111",
+                        "secondary-container": "#27272a",
+                        "error": "#ef4444",
+                        "outline-variant": "#27272a",
+                        "on-tertiary": "#001a12",
+                        "on-background": "#fafafa",
+                        "on-tertiary-fixed": "#003318",
+                        "surface-container-lowest": "#09090b",
+                        "tertiary-fixed-dim": "#6ee7b7",
+                        "on-secondary-fixed-variant": "#3f3f46",
+                        "tertiary": "#34d399",
+                        "on-surface-variant": "#a1a1aa",
+                        "secondary-fixed-dim": "#71717a",
+                        "tertiary-container": "#065f46",
+                        "surface-tint": "#a78bfa",
+                        "secondary-fixed": "#a1a1aa",
+                        "on-secondary-fixed": "#18181b",
+                        "surface-container": "#121215",
+                        "on-error": "#1a0000",
+                        "inverse-surface": "#fafafa",
+                        "surface-bright": "#18181b",
+                        "primary": "#a78bfa",
+                        "primary-container": "#7c3aed",
+                        "surface-container-highest": "#1e1e22",
+                        "on-tertiary-container": "#bbf7d0",
+                        "on-primary-container": "#ede9fe",
+                        "surface": "#0c0c0f",
+                        "on-primary-fixed-variant": "#5b21b6",
+                        "on-error-container": "#fca5a5",
+                        "on-tertiary-fixed-variant": "#047857",
+                        "secondary": "#71717a",
+                        "on-secondary": "#09090b",
+                        "inverse-primary": "#5b21b6"
+                    },
+                    "fontFamily": {
+                        "headline": ["Geist"],
+                        "display": ["Geist"],
+                        "body": ["Geist"],
+                        "label": ["Geist"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes pulse-dot {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+        }
+        .animate-pulse-success {
+            animation: pulse-dot 2s infinite;
+        }
+        /* Custom map overlay gradient */
+        .map-gradient {
+            background: linear-gradient(to bottom, rgba(9, 9, 11, 0.8) 0%, transparent 15%, transparent 70%, rgba(9, 9, 11, 0.9) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex justify-between items-center px-4 py-3 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container-highest transition-colors active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<span class="font-headline text-on-surface tracking-tight font-bold text-lg">En Route</span>
+<span class="text-xs text-on-surface-variant font-medium uppercase tracking-wider">RideMitra</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse-success"></span>
+<span class="text-sm font-medium text-tertiary">GPS Active</span>
+</div>
+</div>
+</header>
+<!-- Map Canvas (Middle) -->
+<main class="relative h-screen w-full">
+<!-- The background is the map referenced from user input style -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A cinematic, high-contrast dark mode digital map interface showing a dense urban city grid at night. The streets are illuminated with vibrant neon cyan and violet path lines representing traffic flow. A distinct emerald green pulsing dot indicates the driver's vehicle location near a glowing white destination pin. The overall aesthetic is futuristic, sleek, and developer-grade with deep obsidian blacks and sharp, precise colorful accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDvI0Bw3G75GIE6aomWvl1bCyRaK4CbDR-X_jQ-nnVKJrXRFrp4nz081y2ewqt3im3wHCte7H9QtELW-hhODmETtdHl1Z_nFlnLcvJpyYW2GnAdRr5rZqG1v_IZxQJtwqLlYb25PXqmX7oKU7TR328Ol7sEjAFW6nX-IRYZqfeNvEW3ERsy5mv-w2FlD5oImdmhGwP2ppxITx6BdqO8sqSt8TEAePjAqA8diWLG_wWSRFJ3QSb6fQVYhc2g_l8KiN6s1j3GFSr6vc')">
+<!-- Map Overlay UI elements -->
+<div class="absolute inset-0 map-gradient pointer-events-none"></div>
+<!-- Driver Pin Placeholder -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="bg-primary text-on-primary p-2 rounded-full shadow-lg shadow-primary/20 border-2 border-background">
+<span class="material-symbols-outlined block">directions_car</span>
+</div>
+<div class="h-8 w-1 bg-gradient-to-b from-primary to-transparent opacity-50"></div>
+</div>
+</div>
+<!-- Floating UI Overlays -->
+<div class="absolute top-24 left-4 right-4 z-10 flex justify-center pointer-events-none">
+<div class="bg-surface-container/90 backdrop-blur-sm border border-outline-variant px-4 py-2 rounded-full flex items-center gap-3 shadow-xl">
+<span class="material-symbols-outlined text-primary text-sm">navigation</span>
+<span class="text-sm font-medium">Head North on MG Road</span>
+</div>
+</div>
+<!-- Bottom Action Card -->
+<section class="absolute bottom-4 left-4 right-4 md:left-1/2 md:-translate-x-1/2 md:max-w-md z-30">
+<div class="bg-surface-container-high border border-outline-variant rounded-3xl p-5 shadow-2xl space-y-6">
+<!-- ETA and Status -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-sm font-medium">ETA</span>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold tracking-tight text-on-surface">Arriving in 3 mins</span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse-success mb-1.5"></span>
+</div>
+</div>
+<div class="text-right">
+<div class="text-xs text-on-surface-variant uppercase tracking-widest font-bold">Price</div>
+<div class="text-lg font-bold text-primary">₹142</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-[1px] bg-outline-variant"></div>
+<!-- Driver & Vehicle Info -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img class="w-14 h-14 rounded-2xl object-cover border border-outline" data-alt="A professional headshot of a friendly middle-aged Indian man with a warm smile, wearing a neat uniform. The lighting is soft and professional against a neutral studio background, matching the high-end UI aesthetic of the RideMitra app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1vQPoWsloV21bh8-i8s5W0Z3vzhOyA1Vbe8ZmZwr649qxiwRZRsF0lzNjAGoKxEcR9t5LlJhh0XYzkv1a-87t4dgINoYBEPJV44ooaEnHaSVSkhyT1QOeIsf4F5jqICKLV9nkDp6AFMMh3F9b6VhMH5RVrQea9RN0vOAfIVvPxa9e3lktRSGcU7mnHoVrJo6bwaVx1WVnUns802aUBV9jsnyjIu-V1NOOU4XGsLt14JSwYwDGJYgZTOhnv58mcyjp0pwSdoZD5y0">
+<div class="absolute -bottom-1 -right-1 bg-surface-container p-0.5 rounded-lg border border-outline-variant">
+<div class="flex items-center gap-0.5 px-1 bg-tertiary/10 rounded-md">
+<span class="text-[10px] font-bold text-tertiary">4.8</span>
+<span class="material-symbols-outlined text-[10px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col">
+<h3 class="font-bold text-lg leading-tight">Rajesh Kumar</h3>
+<p class="text-sm text-on-surface-variant">White Maruti Suzuki WagonR</p>
+<div class="mt-1 inline-flex self-start bg-secondary-container px-2 py-0.5 rounded border border-outline-variant">
+<span class="text-xs font-mono font-bold tracking-widest uppercase">KA 01 MJ 1234</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-highest border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">local_taxi</span>
+</div>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant opacity-60">Uber Auto</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="grid grid-cols-4 gap-3">
+<button class="col-span-2 flex items-center justify-center gap-2 bg-primary text-on-primary py-4 rounded-2xl font-bold active:scale-95 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">call</span>
+<span class="">Call Driver</span>
+</button>
+<button class="col-span-1 flex items-center justify-center bg-surface-container-highest border border-outline-variant rounded-2xl hover:bg-surface-variant active:scale-95 transition-all">
+<span class="material-symbols-outlined text-primary">chat</span>
+</button>
+<button class="col-span-1 flex items-center justify-center bg-surface-container-highest border border-outline-variant rounded-2xl hover:bg-surface-variant active:scale-95 transition-all">
+<span class="material-symbols-outlined text-error">shield</span>
+</button>
+<button class="col-span-4 flex items-center justify-center gap-2 bg-surface-container-highest border border-outline-variant text-error py-3 rounded-2xl font-bold active:scale-95 transition-all mt-2">
+<span class="material-symbols-outlined">close</span>
+<span class="">Cancel Booking</span>
+</button></div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar (Hidden for active task flow but available if needed) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container dark:bg-surface-container border-t border-outline-variant md:hidden hidden">
+<div class="flex justify-around items-center h-16 w-full px-6">
+<div class="flex flex-col items-center justify-center text-primary dark:text-primary bg-primary-container/10 rounded-xl px-3 py-1">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-wider">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary dark:text-secondary">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-wider">Rides</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary dark:text-secondary">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-wider">Profile</span>
+</div>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for the floating card swipe-down hint
+        let card = document.querySelector('section');
+        let startY;
+        
+        card.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].pageY;
+        });
+
+        card.addEventListener('touchmove', (e) => {
+            let moveY = e.touches[0].pageY;
+            let diff = moveY - startY;
+            if (diff > 0 && diff < 100) {
+                card.style.transform = `translateY(${diff}px)`;
+            }
+        });
+
+        card.addEventListener('touchend', () => {
+            card.style.transform = `translateY(0px)`;
+            card.style.transition = 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            setTimeout(() => {
+                card.style.transition = '';
+            }, 300);
+        });
+    </script>
+
+
+</body></html>

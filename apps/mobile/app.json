@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "RideMitra",
+    "slug": "ridemitra",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "in.ridemitra.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "RideMitra uses your location while you choose a pickup and compare routes."
+      }
+    },
+    "android": {
+      "package": "in.ridemitra.app"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "RideMitra uses your location while you choose a pickup and compare routes."
+        }
+      ]
+    ]
+  }
+}

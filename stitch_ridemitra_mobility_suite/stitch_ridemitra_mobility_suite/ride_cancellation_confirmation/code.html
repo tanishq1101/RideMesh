@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ride Cancelled | RideMitra</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/Geist-Regular.woff2') format('woff2');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/Geist-Bold.woff2') format('woff2');
+            font-weight: 700;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/Geist-Black.woff2') format('woff2');
+            font-weight: 900;
+        }
+
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #09090b;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .success-glow {
+            box-shadow: 0 0 40px -10px rgba(167, 139, 250, 0.3);
+        }
+
+        .animate-check {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: dash 0.8s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ef4444",
+                        "surface-variant": "#18181b",
+                        "surface-bright": "#18181b",
+                        "secondary-fixed": "#a1a1aa",
+                        "inverse-primary": "#5b21b6",
+                        "secondary": "#71717a",
+                        "on-tertiary-fixed": "#003318",
+                        "on-error-container": "#fca5a5",
+                        "surface-container": "#121215",
+                        "tertiary": "#34d399",
+                        "on-surface": "#fafafa",
+                        "on-background": "#fafafa",
+                        "on-error": "#1a0000",
+                        "tertiary-container": "#065f46",
+                        "inverse-surface": "#fafafa",
+                        "primary-container": "#7c3aed",
+                        "primary": "#a78bfa",
+                        "surface": "#0c0c0f",
+                        "on-secondary-fixed-variant": "#3f3f46",
+                        "surface-container-low": "#0f0f12",
+                        "on-primary-container": "#ede9fe",
+                        "on-secondary-fixed": "#18181b",
+                        "on-secondary": "#09090b",
+                        "on-primary-fixed-variant": "#5b21b6",
+                        "surface-container-lowest": "#09090b",
+                        "secondary-fixed-dim": "#71717a",
+                        "background": "#09090b",
+                        "on-tertiary": "#001a12",
+                        "surface-container-highest": "#1e1e22",
+                        "secondary-container": "#27272a",
+                        "on-primary": "#0a0012",
+                        "primary-fixed": "#ede9fe",
+                        "outline-variant": "#27272a",
+                        "on-tertiary-fixed-variant": "#047857",
+                        "on-surface-variant": "#a1a1aa",
+                        "on-tertiary-container": "#bbf7d0",
+                        "inverse-on-surface": "#09090b",
+                        "primary-fixed-dim": "#c4b5fd",
+                        "outline": "#52525b",
+                        "surface-tint": "#a78bfa",
+                        "surface-container-high": "#18181b",
+                        "error-container": "#3b1111",
+                        "tertiary-fixed-dim": "#6ee7b7",
+                        "surface-dim": "#0c0c0f",
+                        "on-secondary-container": "#a1a1aa",
+                        "tertiary-fixed": "#bbf7d0",
+                        "on-primary-fixed": "#2e1065"
+                    },
+                    "fontFamily": {
+                        "headline": ["Geist"],
+                        "display": ["Geist"],
+                        "body": ["Geist"],
+                        "label": ["Geist"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased flex flex-col min-h-screen">
+<!-- Top App Bar (Shared Component Strategy) -->
+<header class="bg-background border-b border-outline-variant fixed top-0 w-full z-50">
+<div class="flex justify-between items-center px-4 py-3 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-primary-container" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<h1 class="font-headline text-xl font-bold tracking-tight text-primary">RideMitra</h1>
+</div>
+<div class="flex items-center">
+<button class="p-2 hover:bg-surface-container-highest transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-6 pt-20 pb-24 max-w-lg mx-auto w-full">
+<!-- Hero Confirmation Visual -->
+<div class="mb-10 text-center">
+<div class="relative inline-block mb-8">
+<!-- Outer Decorative Ring -->
+<div class="w-24 h-24 rounded-full border border-primary/20 animate-pulse absolute inset-0"></div>
+<!-- Inner Visual Circle -->
+<div class="w-24 h-24 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center success-glow relative">
+<svg class="w-12 h-12 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24">
+<path class="animate-check" d="M20 6L9 17l-5-5"></path>
+</svg>
+</div>
+</div>
+<h2 class="text-3xl font-black tracking-tight text-on-surface mb-3 fade-in-up" style="animation-delay: 0.3s;">
+                Ride Cancelled Successfully
+            </h2>
+<p class="text-on-surface-variant font-medium fade-in-up" style="animation-delay: 0.4s;">
+                Your request has been processed.
+            </p>
+</div>
+<!-- Bento Style Info Card -->
+<div class="w-full space-y-4 fade-in-up" style="animation-delay: 0.5s;">
+<div class="bg-surface-container rounded-xl border border-outline-variant p-6 flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h3 class="text-on-surface font-bold text-sm uppercase tracking-wider mb-1">Fee Status</h3>
+<p class="text-on-surface-variant text-base">No cancellation fee applied. Your refund (if any) will be processed within 2-3 business days.</p>
+</div>
+</div>
+<!-- Ride Details Summary Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container rounded-xl border border-outline-variant p-4">
+<span class="text-on-surface-variant text-xs font-medium uppercase tracking-widest block mb-2">Ride ID</span>
+<span class="text-on-surface font-mono text-sm tracking-tight">RM-9821-XP</span>
+</div>
+<div class="bg-surface-container rounded-xl border border-outline-variant p-4">
+<span class="text-on-surface-variant text-xs font-medium uppercase tracking-widest block mb-2">Provider</span>
+<span class="text-on-surface text-sm font-bold">Standard Sedan</span>
+</div>
+</div>
+<!-- Map Context (Minimal) -->
+<div class="relative h-32 w-full rounded-xl overflow-hidden border border-outline-variant opacity-60 grayscale group hover:grayscale-0 transition-all duration-500">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-location="New York" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB92zKYUEjiNl9KqEWzPDly1kbjPSHQFQ5NpewL01tBqNFr9eaVzP71KhIwK7Wn1S5PaTUfqSLL3oWuEXxRZrAknCz7YsMpQ5FZlfE0AhZrvYRQmnuODBhb4pLJV0Zj0BO3Puwhl9sevuK_u8ekrHC4AWggRcZ0mLDFMkLUojlqZ04DfJXDld5iOxj2xt3dsAFWnSBpEnra_rdlUfF31AIhW44IMxjM8EF4YxmaZUGLvO_vb8P0_WyJeN-sLS2FYynXdzfS-y72az8"/>
+<div class="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-primary">location_on</span>
+<span class="text-xs text-on-surface-variant font-medium">Pickup point: Broadway, NY</span>
+</div>
+</div>
+</div>
+<!-- Action Section -->
+<div class="mt-12 w-full space-y-4 fade-in-up" style="animation-delay: 0.7s;">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold text-lg tracking-tight hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary/20" onclick="window.location.reload()">
+                Back to Dashboard
+            </button>
+<button class="w-full bg-transparent border border-outline-variant text-on-surface-variant py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:bg-surface-container-highest active:scale-95 transition-all">
+                Support & Issues
+            </button>
+</div>
+</main>
+<!-- Bottom Nav Bar (Shared Component Strategy) -->
+<nav class="bg-surface-container border-t border-outline-variant fixed bottom-0 w-full z-50 md:hidden">
+<div class="flex justify-around items-center h-16 w-full px-6">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-secondary hover:text-primary-fixed-dim transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label text-xs font-medium uppercase tracking-wider mt-1">Home</span>
+</a>
+<!-- Rides (Active State Logic: Choosing the closest match) -->
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-3 py-1 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+<span class="font-label text-xs font-medium uppercase tracking-wider mt-1">Rides</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-secondary hover:text-primary-fixed-dim transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label text-xs font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            button.addEventListener('mouseup', function() {
+                this.style.transform = '';
+            });
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // Simulating a minor load state for the checkmark
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('RideMitra Cancellation UI Ready');
+        });
+    </script>
+</body></html>

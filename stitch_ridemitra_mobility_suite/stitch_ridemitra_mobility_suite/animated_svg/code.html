@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_SVG_START:ANIMATION_9 class="fixed inset-0 w-full h-full" --><div class="fixed inset-0 w-full h-full" id="animated-svg-ANIMATION_9" style="display:block;"><svg viewbox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="logo-grad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#B794F6;stop-opacity:1"></stop>
+</lineargradient>
+<filter id="glow">
+<fegaussianblur result="blur" stddeviation="3"></fegaussianblur>
+<fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+</filter>
+</defs>
+<!-- Central M shape with realistic lighting paths -->
+<path d="M100 280 L100 120 L200 240 L300 120 L300 280" fill="none" filter="url(#glow)" stroke="url(#logo-grad)" stroke-linecap="round" stroke-linejoin="round" stroke-width="12">
+<animate attributename="stroke-dasharray" dur="4s" repeatcount="indefinite" values="0,1000;1000,0"></animate>
+</path>
+<!-- Subtle pulse ring -->
+<circle cx="200" cy="200" fill="none" opacity="0.3" r="140" stroke="#8B5CF6" stroke-width="1">
+<animate attributename="r" dur="3s" repeatcount="indefinite" values="140;160;140"></animate>
+<animate attributename="opacity" dur="3s" repeatcount="indefinite" values="0.3;0;0.3"></animate>
+</circle>
+</svg></div><!-- STITCH_SVG_END:ANIMATION_9 -->
+</body>
+</html>

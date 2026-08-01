@@ -1,0 +1,338 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RideMitra - Compare &amp; Ride</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#71717a",
+                    "surface-tint": "#a78bfa",
+                    "surface-dim": "#0c0c0f",
+                    "on-tertiary-container": "#bbf7d0",
+                    "on-error": "#1a0000",
+                    "tertiary": "#34d399",
+                    "surface-container-lowest": "#09090b",
+                    "surface-container": "#121215",
+                    "on-error-container": "#fca5a5",
+                    "tertiary-container": "#065f46",
+                    "on-tertiary": "#001a12",
+                    "inverse-surface": "#fafafa",
+                    "secondary-fixed": "#a1a1aa",
+                    "on-tertiary-fixed-variant": "#047857",
+                    "on-surface": "#fafafa",
+                    "on-primary-container": "#ede9fe",
+                    "on-background": "#fafafa",
+                    "secondary-fixed-dim": "#71717a",
+                    "error": "#ef4444",
+                    "outline-variant": "#27272a",
+                    "on-surface-variant": "#a1a1aa",
+                    "on-secondary-fixed": "#18181b",
+                    "on-tertiary-fixed": "#003318",
+                    "tertiary-fixed-dim": "#6ee7b7",
+                    "surface-container-low": "#0f0f12",
+                    "surface-bright": "#18181b",
+                    "outline": "#52525b",
+                    "primary-fixed": "#ede9fe",
+                    "surface": "#0c0c0f",
+                    "primary-fixed-dim": "#c4b5fd",
+                    "inverse-primary": "#5b21b6",
+                    "on-secondary-container": "#a1a1aa",
+                    "background": "#09090b",
+                    "on-primary-fixed": "#2e1065",
+                    "surface-container-highest": "#1e1e22",
+                    "error-container": "#3b1111",
+                    "on-secondary-fixed-variant": "#3f3f46",
+                    "tertiary-fixed": "#bbf7d0",
+                    "inverse-on-surface": "#09090b",
+                    "surface-container-high": "#18181b",
+                    "primary": "#a78bfa",
+                    "on-primary-fixed-variant": "#5b21b6",
+                    "on-primary": "#0a0012",
+                    "surface-variant": "#18181b",
+                    "secondary-container": "#27272a",
+                    "primary-container": "#7c3aed",
+                    "on-secondary": "#09090b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Geist"],
+                    "display": ["Geist"],
+                    "body": ["Geist"],
+                    "label": ["Geist"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(18, 18, 21, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(161, 161, 170, 0.1);
+        }
+        .urban-bg {
+            background-image: linear-gradient(to bottom, rgba(9, 9, 11, 0.85), rgba(9, 9, 11, 0.95)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuD7yNhTyG5PmENbtS2zZf1PSE4nL1EucXXH32JwY7AH_DomOMdM0NFcwnU9FIWIv_bCLZ6lbaqWSz-kqKxvCzuvR70OLoYvjN-oFCa8n_OosXfmXFiQ9RZi8YPMUKL3NvQE8MvO9maVo1fmRurMP6k8unErBPwx1I2vPbshj7PG6-mNyNN3zVveoCtJZy44k7zemC7uFANn_HSf_YLUoxcLI9gn6R8pAOsI_6m5wkJ2EifPE_udsyZHjL2w2DGs9gBHys22Mdo6AOQ');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col overflow-x-hidden urban-bg">
+<!-- TopAppBar -->
+<header class="bg-transparent sticky top-0 z-50 backdrop-blur-md border-b border-outline-variant/30">
+<div class="flex justify-between items-center px-4 py-3 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/30 ring-2 ring-primary/10">
+<img class="w-full h-full object-cover" data-alt="User Portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1AEsMd7nyAghDcfInKVLDzdT8YLMo7Vk-BU5mp3tadMDSJR0Bd0k_xCE7NsdQtpecM4fCkfMYhkvO1pSBsKweIBZM9fe6EtAsSubNlEmDFrr0qRy-5Qa-rUsxAC6ktNB0hJRpZN20_29Yx0lqfRkrjLmizxYaWGcPyCmLx8kCGUbV5-s7B-xzIB1020INS0f8xwpOm_L21lvqWtxQxVe5Rj6VB_m28UQhhJE_i8QCi8b4emT7cwEIC_oD09f7Pnj96rmP_buKMqc">
+</div>
+<span class="text-xl font-bold tracking-tight text-primary font-headline">RideMitra</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-6 pb-24 space-y-6 relative">
+<!-- Search Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between text-sm px-1">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="font-medium">124, Silicon Tower, Indiranagar</span>
+</div>
+<button class="text-primary font-bold text-xs hover:underline uppercase tracking-wider">Change</button>
+</div>
+<div class="glass-panel p-1 rounded-2xl shadow-2xl">
+<div class="relative flex items-center">
+<div class="absolute left-4 text-primary">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-surface-container-low/50 border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary transition-all font-body text-lg" placeholder="Where to?" type="text" value="Koramangala 5th Block">
+</div>
+</div>
+</section>
+<!-- Mode Selection -->
+<section class="space-y-3">
+<h3 class="text-on-surface-variant text-[10px] font-black uppercase tracking-[0.2em] px-1">Choose Mode</h3>
+<div class="grid grid-cols-3 gap-3">
+<button class="mode-btn flex flex-col items-center justify-center gap-2 p-3 bg-surface-container/40 border border-outline-variant/30 rounded-xl transition-all" id="mode-bike" onclick="update_ride_list('bike')">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest/60 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl">two_wheeler</span>
+</div>
+<span class="text-[10px] font-bold uppercase">Bike</span>
+</button>
+<button class="mode-btn flex flex-col items-center justify-center gap-2 p-3 bg-primary/10 border border-primary/50 rounded-xl ring-1 ring-primary/20 transition-all" id="mode-auto" onclick="update_ride_list('auto')">
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl">electric_rickshaw</span>
+</div>
+<span class="text-[10px] font-bold uppercase">Auto</span>
+</button>
+<button class="mode-btn flex flex-col items-center justify-center gap-2 p-3 bg-surface-container/40 border border-outline-variant/30 rounded-xl transition-all" id="mode-car" onclick="update_ride_list('car')">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest/60 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl">directions_car</span>
+</div>
+<span class="text-[10px] font-bold uppercase">Car</span>
+</button>
+</div>
+</section>
+<!-- Quote Comparison Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-on-surface-variant text-[10px] font-black uppercase tracking-[0.2em]">Real-time Comparison</h3>
+<span class="text-[10px] text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                Live Prices
+            </span>
+</div>
+<div class="space-y-3" id="ride-list-container"><!-- Quote: Uber Moto (Cheapest) -->
+<div class="glass-panel p-4 rounded-xl flex items-center justify-between border-l-4 border-l-tertiary group active:scale-[0.98] transition-transform cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center border border-outline-variant">
+<span class="text-black font-bold text-[10px] uppercase tracking-tighter">Uber</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-bold text-on-surface">Uber Moto</h4>
+<span class="bg-tertiary/20 text-tertiary text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Cheapest</span>
+</div>
+<p class="text-xs text-on-surface-variant">3 mins away • 5.2 km</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-on-surface">₹45</p>
+<p class="text-[10px] text-on-surface-variant line-through">₹60</p>
+</div>
+</div>
+<!-- Quote: Ola Auto (Fastest) -->
+<div class="glass-panel p-4 rounded-xl flex items-center justify-between border-l-4 border-l-primary group active:scale-[0.98] transition-transform cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-black rounded-lg flex items-center justify-center border border-outline-variant">
+<span class="text-white font-bold text-xs">OLA</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-bold text-on-surface">Ola Auto</h4>
+<span class="bg-primary/20 text-primary text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Fastest</span>
+</div>
+<p class="text-xs text-on-surface-variant">2 mins away • 5.2 km</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-on-surface">₹142</p>
+<p class="text-[10px] text-on-surface-variant">Standard</p>
+</div>
+</div>
+<!-- Quote: Uber Go (Cab) -->
+<div class="glass-panel p-4 rounded-xl flex items-center justify-between border-l-4 border-l-secondary group active:scale-[0.98] transition-transform cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center border border-outline-variant">
+<span class="text-black font-bold text-[10px] uppercase tracking-tighter">Uber</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Uber Go</h4>
+<p class="text-xs text-on-surface-variant">5 mins away • 5.2 km</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-on-surface">₹280</p>
+<p class="text-[10px] text-on-surface-variant">Premium Comfort</p>
+</div>
+</div></div>
+</section>
+<!-- Bottom Action Area -->
+<section class="space-y-4 pb-12">
+<button class="w-full py-5 bg-primary text-on-primary rounded-2xl font-black text-lg shadow-2xl shadow-primary/30 hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-3">
+            Book Best Ride
+            <span class="material-symbols-outlined">bolt</span>
+</button>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-low/40 border border-outline-variant/30 p-4 rounded-2xl flex flex-col gap-2 backdrop-blur-sm">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<span class="text-[10px] font-black uppercase tracking-wider text-on-surface-variant leading-tight">RideMitra Safety Verified</span>
+</div>
+<div class="bg-surface-container-low/40 border border-outline-variant/30 p-4 rounded-2xl flex flex-col gap-2 backdrop-blur-sm">
+<span class="material-symbols-outlined text-tertiary">eco</span>
+<span class="text-[10px] font-black uppercase tracking-wider text-on-surface-variant leading-tight">Offset 0.8kg CO2 emission</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface-container/90 backdrop-blur-xl border-t border-outline-variant/30 fixed bottom-0 w-full z-50">
+<div class="flex justify-around items-center h-20 w-full px-6 pb-2">
+<button class="flex flex-col items-center justify-center text-primary group transition-all">
+<span class="material-symbols-outlined text-2xl group-active:scale-90 transition-transform" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold uppercase tracking-widest mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary hover:text-primary group transition-all">
+<span class="material-symbols-outlined text-2xl group-active:scale-90 transition-transform">history</span>
+<span class="text-[10px] font-bold uppercase tracking-widest mt-1">Activity</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary hover:text-primary group transition-all">
+<span class="material-symbols-outlined text-2xl group-active:scale-90 transition-transform">account_balance_wallet</span>
+<span class="text-[10px] font-bold uppercase tracking-widest mt-1">Wallet</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary hover:text-primary group transition-all">
+<span class="material-symbols-outlined text-2xl group-active:scale-90 transition-transform">person</span>
+<span class="text-[10px] font-bold uppercase tracking-widest mt-1">Profile</span>
+</button>
+</div>
+</nav>
+<script>
+    function selectMode(mode) {
+        const btns = document.querySelectorAll('.mode-btn');
+        btns.forEach(btn => {
+            btn.classList.remove('bg-primary/10', 'border-primary/50', 'ring-1', 'ring-primary/20');
+            btn.classList.add('bg-surface-container/40', 'border-outline-variant/30');
+            btn.querySelector('div').classList.remove('bg-primary/20');
+            btn.querySelector('div').classList.add('bg-surface-container-highest/60');
+        });
+        
+        const selected = document.getElementById('mode-' + mode);
+        selected.classList.remove('bg-surface-container/40', 'border-outline-variant/30');
+        selected.classList.add('bg-primary/10', 'border-primary/50', 'ring-1', 'ring-primary/20');
+        selected.querySelector('div').classList.remove('bg-surface-container-highest/60');
+        selected.querySelector('div').classList.add('bg-primary/20');
+        
+        // Haptic feedback feel
+        selected.style.transform = 'scale(0.95)';
+        setTimeout(() => { selected.style.transform = 'scale(1)'; }, 100);
+    }
+</script>
+
+
+
+
+<script>
+function update_ride_list(mode) {
+    const btns = document.querySelectorAll('.mode-btn');
+    btns.forEach(btn => {
+        btn.classList.remove('bg-primary/10', 'border-primary/50', 'ring-1', 'ring-primary/20');
+        btn.classList.add('bg-surface-container/40', 'border-outline-variant/30');
+        btn.querySelector('div').classList.remove('bg-primary/20');
+        btn.querySelector('div').classList.add('bg-surface-container-highest/60');
+    });
+    
+    const selected = document.getElementById('mode-' + mode);
+    selected.classList.remove('bg-surface-container/40', 'border-outline-variant/30');
+    selected.classList.add('bg-primary/10', 'border-primary/50', 'ring-1', 'ring-primary/20');
+    selected.querySelector('div').classList.remove('bg-surface-container-highest/60');
+    selected.querySelector('div').classList.add('bg-primary/20');
+
+    const container = document.getElementById('ride-list-container');
+    const rides = {
+        'bike': [
+            { name: 'Rapido Bike', price: '₹35', oldPrice: '₹45', badge: 'CHEAPEST', badgeColor: 'tertiary', border: 'tertiary', logo: 'Rapido', logoBg: 'bg-white', logoText: 'text-black', time: '1 min away' },
+            { name: 'Uber Moto', price: '₹42', badge: 'FASTEST', badgeColor: 'primary', border: 'primary', logo: 'Uber', logoBg: 'bg-white', logoText: 'text-black', time: '3 mins away' },
+            { name: 'Ola Bike', price: '₹40', border: 'secondary', logo: 'OLA', logoBg: 'bg-black', logoText: 'text-white', time: '4 mins away' }
+        ],
+        'auto': [
+            { name: 'Uber Moto', price: '₹45', oldPrice: '₹60', badge: 'CHEAPEST', badgeColor: 'tertiary', border: 'tertiary', logo: 'Uber', logoBg: 'bg-white', logoText: 'text-black', time: '3 mins away' },
+            { name: 'Ola Auto', price: '₹142', badge: 'FASTEST', badgeColor: 'primary', border: 'primary', logo: 'OLA', logoBg: 'bg-black', logoText: 'text-white', time: '2 mins away' },
+            { name: 'Uber Go', price: '₹280', border: 'secondary', logo: 'Uber', logoBg: 'bg-white', logoText: 'text-black', time: '5 mins away', sub: 'Premium Comfort' }
+        ],
+        'car': [
+            { name: 'Uber Go', price: '₹210', oldPrice: '₹250', badge: 'CHEAPEST', badgeColor: 'tertiary', border: 'tertiary', logo: 'Uber', logoBg: 'bg-white', logoText: 'text-black', time: '4 mins away' },
+            { name: 'Ola Prime', price: '₹295', badge: 'FASTEST', badgeColor: 'primary', border: 'primary', logo: 'OLA', logoBg: 'bg-black', logoText: 'text-white', time: '3 mins away' },
+            { name: 'Uber Premier', price: '₹380', border: 'secondary', logo: 'Uber', logoBg: 'bg-white', logoText: 'text-black', time: '6 mins away', sub: 'Luxury Sedan' }
+        ]
+    };
+
+    container.innerHTML = rides[mode].map(ride => `
+        <div class="glass-panel p-4 rounded-xl flex items-center justify-between border-l-4 border-l-${ride.border} group active:scale-[0.98] transition-transform cursor-pointer">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 ${ride.logoBg} rounded-lg flex items-center justify-center border border-outline-variant">
+                    <span class="${ride.logoText} font-bold text-[10px] uppercase tracking-tighter">${ride.logo}</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h4 class="font-bold text-on-surface">${ride.name}</h4>
+                        ${ride.badge ? `<span class="bg-${ride.badgeColor}/20 text-${ride.badgeColor} text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">${ride.badge}</span>` : ''}
+                    </div>
+                    <p class="text-xs text-on-surface-variant">${ride.time} • 5.2 km</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <p class="text-lg font-black text-on-surface">${ride.price}</p>
+                <p class="text-[10px] text-on-surface-variant ${ride.oldPrice ? 'line-through' : ''}">${ride.oldPrice || ride.sub || 'Standard'}</p>
+            </div>
+        </div>
+    `).join('');
+}
+</script></body></html>
